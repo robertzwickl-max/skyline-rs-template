@@ -5,6 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       RUSTUP_TOOLCHAIN: nightly
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@nightly
@@ -12,14 +13,16 @@ jobs:
           components: rust-src
       - uses: Swatinem/rust-cache@v2
       - run: mv .cargo/config .cargo/config.toml || true
-      - run: cargo install --git https://github.com --locked
+      - run: |
+          gh repo clone jam1garner/cargo-nro /tmp/cargo-nro
+          cargo install --path /tmp/cargo-nro --locked
       - run: |
           if [ ! -f aarch64-skyline-switch.json ]; then
-            curl -sL https://githubusercontent.com -o aarch64-skyline-switch.json
+            gh repo clone skyline-rs/skyline-rs-template /tmp/tpl
+            cp /tmp/tpl/aarch64-skyline-switch.json .
           fi
       - run: cargo +nightly nro --release
       - uses: actions/upload-artifact@v4
         with:
           name: pkfire-mod-nro
           path: target/aarch64-skyline-switch/release/*.nro
-{}
