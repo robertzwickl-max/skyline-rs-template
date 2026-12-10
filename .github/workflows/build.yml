@@ -18,13 +18,11 @@ jobs:
           gh repo clone ultimate-research/skyline-smash deps/skyline-smash
           gh repo clone HDR-Development/smashline deps/smashline
       - run: |
-          gh release download -R jam1garner/cargo-skyline -p "*linux*" -D /tmp
-          chmod +x /tmp/cargo-skyline && sudo mv /tmp/cargo-skyline /usr/local/bin/
+          gh repo clone jam1garner/cargo-skyline /tmp/cargo-skyline
+          cargo install --path /tmp/cargo-skyline --locked
       - run: yes | cargo skyline update-std || true
       - run: yes | cargo +nightly skyline build --release
       - uses: actions/upload-artifact@v4
         with:
           name: pkfire-mod-nro
           path: target/aarch64-skyline-switch/release/*.nro
-
-          
