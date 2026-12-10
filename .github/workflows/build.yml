@@ -14,15 +14,12 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       - run: mv .cargo/config .cargo/config.toml || true
       - run: |
-          gh repo clone jam1garner/cargo-nro /tmp/cargo-nro
-          cargo install --path /tmp/cargo-nro --locked
-      - run: |
-          if [ ! -f aarch64-skyline-switch.json ]; then
-            gh repo clone skyline-rs/skyline-rs-template /tmp/tpl
-            cp /tmp/tpl/aarch64-skyline-switch.json .
-          fi
-      - run: cargo +nightly nro --release
+          gh release download -R jam1garner/cargo-skyline -p "*linux*" -D /tmp || cargo install --git https://github.com/jam1garner/cargo-skyline --locked
+          if [ -f /tmp/cargo-skyline ]; then chmod +x /tmp/cargo-skyline && sudo mv /tmp/cargo-skyline /usr/local/bin/; fi
+      - run: yes | cargo skyline update-std || true
+      - run: yes | cargo +nightly skyline build --release
       - uses: actions/upload-artifact@v4
         with:
           name: pkfire-mod-nro
           path: target/aarch64-skyline-switch/release/*.nro
+
