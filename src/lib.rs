@@ -1,4 +1,3 @@
-#![feature(concat_idents)]
 #![feature(proc_macro_hygiene)]
 
 use smash::{
@@ -6,7 +5,6 @@ use smash::{
     phx::*,
     app::{sv_animcmd::*, lua_bind::*, *},
     lib::lua_const::*,
-    hash40
 };
 use smash_script::*;
 use smashline::*;
