@@ -15,7 +15,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       - run: mv .cargo/config .cargo/config.toml || true
       - run: cargo install cargo-skyline --locked
-      - run: cargo +nightly skyline build --release -v
+      - run: cargo +nightly skyline build --release
       - uses: actions/upload-artifact@v4
         with:
           name: pkfire-mod-nro
