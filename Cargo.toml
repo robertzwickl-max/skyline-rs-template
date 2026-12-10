@@ -12,7 +12,8 @@ crate-type = ["cdylib"]
 [dependencies]
 skyline = "0.4.0"
 skyline_smash = { path = "deps/skyline-smash" }
-smashline = { path = "deps/smashline" }
+smashline = { path = "deps/smashline/smashline" }
+
 
 
 [profile.dev]
