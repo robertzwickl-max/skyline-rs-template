@@ -3,14 +3,15 @@ on: [push]
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      RUSTUP_TOOLCHAIN: nightly
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@nightly
         with:
           components: rust-src
-      - run: rustup override set nightly
       - run: cargo install cargo-skyline
-      - run: cargo skyline build --release
+      - run: cargo +nightly skyline build --release
       - uses: actions/upload-artifact@v4
         with:
           name: pkfire-mod-nro
