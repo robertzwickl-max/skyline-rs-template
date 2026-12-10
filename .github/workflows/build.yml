@@ -8,6 +8,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@nightly
         with:
           components: rust-src
+      - run: rustup override set nightly
       - run: cargo install cargo-skyline
       - run: cargo skyline build --release
       - uses: actions/upload-artifact@v4
