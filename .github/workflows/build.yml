@@ -22,3 +22,4 @@ jobs:
         with:
           name: pkfire-mod-nro
           path: target/aarch64-skyline-switch/release/*.nro
+{}
