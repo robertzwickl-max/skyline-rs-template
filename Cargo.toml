@@ -11,9 +11,9 @@ crate-type = ["cdylib"]
 
 [dependencies]
 skyline = "0.4.0"
-skyline_smash = { git = "https://github.com" }
-smash_script = { git = "https://github.com" }
-smashline = { git = "https://github.com" }
+skyline_smash = { path = "deps/skyline-smash" }
+smash_script = { path = "deps/smash-script" }
+smashline = { path = "deps/smashline" }
 
 [profile.dev]
 panic = "abort"
