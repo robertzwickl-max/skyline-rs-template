@@ -15,8 +15,7 @@ jobs:
       - run: mv .cargo/config .cargo/config.toml || true
       - run: |
           mkdir -p deps
-          gh repo clone blu-dev/skyline-smash deps/skyline-smash
-          gh repo clone blu-dev/smash-script deps/smash-script
+          gh repo clone ultimate-research/skyline-smash deps/skyline-smash
           gh repo clone HDR-Development/smashline deps/smashline
       - run: |
           gh release download -R jam1garner/cargo-skyline -p "*linux*" -D /tmp
