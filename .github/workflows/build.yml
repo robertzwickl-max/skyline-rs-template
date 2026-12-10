@@ -12,7 +12,7 @@ jobs:
           components: rust-src
       - uses: Swatinem/rust-cache@v2
       - run: mv .cargo/config .cargo/config.toml || true
-      - run: cargo install cargo-nro --locked
+      - run: cargo install --git https://github.com --locked
       - run: |
           if [ ! -f aarch64-skyline-switch.json ]; then
             curl -sL https://githubusercontent.com -o aarch64-skyline-switch.json
