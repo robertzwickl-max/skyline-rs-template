@@ -5,14 +5,17 @@ jobs:
     runs-on: ubuntu-latest
     env:
       RUSTUP_TOOLCHAIN: nightly
+      CARGO_TERM_PROGRESS_WHEN: always
+      CARGO_TERM_PROGRESS_WIDTH: 80
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@nightly
         with:
           components: rust-src
       - uses: Swatinem/rust-cache@v2
-      - run: cargo install cargo-skyline
-      - run: cargo +nightly skyline build --release
+      - run: mv .cargo/config .cargo/config.toml || true
+      - run: cargo install cargo-skyline --locked
+      - run: cargo +nightly skyline build --release -v
       - uses: actions/upload-artifact@v4
         with:
           name: pkfire-mod-nro
