@@ -80,6 +80,12 @@ unsafe fn ness_game_attackairf(agent: &mut L2CAgentBase) {
     }
 }
 
+// 5. 25 DOUBLE JUMPS: Sets Ness's max jump count to 25 every frame
+unsafe extern "C" fn ness_frame(fighter: &mut L2CFighterCommon) {
+    let boma = fighter.module_accessor;
+    WorkModule::set_int(boma, 25, *FIGHTER_INSTANCE_WORK_ID_INT_JUMP_COUNT_MAX);
+}
+
 #[skyline::main(name = "ness_pkfire_mod")]
 pub fn main() {
     smashline::Agent::new("ness_pkfire")
@@ -91,5 +97,6 @@ pub fn main() {
     smashline::Agent::new("ness")
         .acmd("game_throwb", ness_game_throwb, Priority::Low)
         .acmd("game_attackairf", ness_game_attackairf, Priority::Low)
+        .on_line(Main, ness_frame)
         .install();
 }
