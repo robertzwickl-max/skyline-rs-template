@@ -6,7 +6,6 @@ use smash::{
     app::{sv_animcmd::*, lua_bind::*, *},
     lib::lua_const::*,
 };
-use smash_script::*;
 use smashline::*;
 
 // 1. PK FIRE PILLAR: 10.0% per tick, pulls inward (366), 0.0 SDI (un-DI-able), larger radius & shield damage
